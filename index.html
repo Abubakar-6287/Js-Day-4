@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DAY 4</title>
+</head>
+<body>
+
+<script>
+
+  // =========================================
+  // 1. What are Objects in JavaScript?
+  // =========================================
+  // Objects are used to store data in key-value pairs.
+  // Keys are called properties and values can be any data type.
+
+  const person = {
+    name: "Rahul",
+    age: 25,
+    skills: ["JS", "React"]
+  };
+
+  console.log(person.name);
+
+
+  // =========================================
+  // 2. What are Function Constructors?
+  // =========================================
+  // Function constructors are used to create multiple objects
+  // with the same structure using the 'new' keyword.
+
+  function User(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+
+  const user1 = new User("Aman", 22);
+  console.log(user1);
+
+
+  // =========================================
+  // 3. Inheritance using Function Constructor
+  // =========================================
+  // One constructor can inherit properties of another
+  // using call() and prototype
+
+  function Parent(name) {
+    this.name = name;
+  }
+
+  function Child(name, age) {
+    Parent.call(this, name);
+    this.age = age;
+  }
+
+  Child.prototype = Object.create(Parent.prototype);
+
+  const child1 = new Child("Rohit", 10);
+  console.log(child1);
+
+
+  // =========================================
+  // 4. What is the use of setTimeout?
+  // =========================================
+  // setTimeout executes a function after a given time (once)
+
+  setTimeout(() => {
+    console.log("This runs after 2 seconds");
+  }, 2000);
+
+
+  // =========================================
+  // 5. What are Promises and why do we need them?
+  // =========================================
+  // Promises handle asynchronous operations
+  // They avoid callback hell and improve readability
+
+  const promiseExample = new Promise((resolve, reject) => {
+    let success = true;
+    if (success) resolve("Promise Resolved");
+    else reject("Promise Rejected");
+  });
+
+  promiseExample.then(data => console.log(data));
+
+
+  // =========================================
+  // 6. What is callback hell?
+  // =========================================
+  // Nested callbacks create unreadable and unmaintainable code
+
+  // Example (DON'T USE THIS STYLE)
+  // getData(function(){
+  //   getMoreData(function(){
+  //     getEvenMoreData(function(){
+  //     });
+  //   });
+  // });
+
+
+  // =========================================
+  // 7. What is async/await?
+  // =========================================
+  // async/await is syntactic sugar over promises
+  // It makes async code look synchronous
+
+  async function asyncExample() {
+    const result = await promiseExample;
+    console.log(result);
+  }
+
+  asyncExample();
+
+
+  // =========================================
+  // 8. Arrow Functions
+  // =========================================
+  // Shorter syntax for functions
+  // Does not have its own 'this'
+
+  const add = (a, b) => a + b;
+  console.log(add(2, 3));
+
+
+  // =========================================
+  // 9. null vs undefined
+  // =========================================
+  // undefined → variable declared but not assigned
+  // null → intentionally empty value
+
+  let x;
+  let y = null;
+
+  console.log(x, y);
+
+
+  // =========================================
+  // 10. map() and filter()
+  // =========================================
+  // map → transforms array
+  // filter → filters elements
+
+  const numbers = [1, 2, 3, 4, 5];
+
+  const squared = numbers.map(n => n * n);
+  const evens = numbers.filter(n => n % 2 === 0);
+
+  console.log(squared, evens);
+
+
+  // =========================================
+  // 11. Count number of 0's in array
+  // =========================================
+
+  const binary = [0, 1, 0, 1, 0, 0];
+
+  const zeroCount = binary.filter(n => n === 0).length;
+  console.log("Zero count:", zeroCount);
+
+
+  // =========================================
+  // 12. Count odd and even numbers
+  // =========================================
+
+  let odd = 0, even = 0;
+
+  numbers.forEach(n => {
+    if (n % 2 === 0) even++;
+    else odd++;
+  });
+
+  console.log("Odd:", odd, "Even:", even);
+
+
+  // =========================================
+  // 13. Count vowels in a string
+  // =========================================
+
+  const str = "javascript";
+  const vowels = "aeiou";
+  let vowelCount = 0;
+
+  for (let char of str.toLowerCase()) {
+    if (vowels.includes(char)) vowelCount++;
+  }
+
+  console.log("Vowels:", vowelCount);
+
+
+  // =========================================
+  // 14. Compare arrays inside two objects
+  // =========================================
+
+  const obj1 = {
+    name: "Test",
+    arr: [1, 2, 3]
+  };
+
+  const obj2 = {
+    title: "Test",
+    arr: [1, 2, 3]
+  };
+
+  function compareArrays(o1, o2) {
+    if (o1.arr.length !== o2.arr.length) return false;
+
+    for (let i = 0; i < o1.arr.length; i++) {
+      if (o1.arr[i] !== o2.arr[i]) return false;
+    }
+    return true;
+  }
+
+  console.log("Arrays same:", compareArrays(obj1, obj2));
+
+</script>
+
+</body>
+</html>
